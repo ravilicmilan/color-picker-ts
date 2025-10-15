@@ -357,50 +357,6 @@ export function getHiddenElementDimensions(
   return { width, height };
 }
 
-export function checkElementPosition(
-  x: number,
-  y: number,
-  elementWidth: number,
-  elementHeight: number,
-  containerWidth: number,
-  containerHeight: number,
-  windowWidth: number,
-  windowHeight: number
-): PositionType | boolean {
-  const halfHorizontal = windowWidth * 0.5;
-  const halfVertical = windowHeight * 0.5;
-  let left, top;
-
-  if (halfHorizontal < containerWidth && halfVertical < containerHeight) {
-    console.log("ELEMENT CANNOT FIT ON SCREEN");
-    return false;
-  }
-
-  if (x > halfHorizontal && y > halfVertical) {
-    // element is bottom right
-    // console.log("BOTTOM RIGHT!");
-    left = checkLeftPosition(x, elementWidth, containerWidth);
-    top = checkTopPosition(y, elementHeight, containerHeight);
-  } else if (x > halfHorizontal && y < halfVertical) {
-    // element is top right
-    // console.log("TOP RIGHT!");
-    left = checkLeftPosition(x, elementWidth, containerWidth);
-    top = checkBottomPosition(y, elementHeight, containerHeight, windowHeight);
-  } else if (x < halfHorizontal && y > halfVertical) {
-    // element is bottom left
-    // console.log("BOTTOM LEFT!");
-    left = checkRightPosition(x, elementWidth, containerWidth, windowWidth);
-    top = checkTopPosition(y, elementHeight, containerHeight);
-  } else {
-    // element is top left
-    // console.log("TOP LEFT!");
-    left = checkRightPosition(x, elementWidth, containerWidth, windowWidth);
-    top = checkBottomPosition(y, elementHeight, containerHeight, windowHeight);
-  }
-
-  return { top, left };
-}
-
 export function validatePosition(
   x: number,
   y: number,

@@ -23,9 +23,7 @@ import type {
   PickerReturnType,
 } from "./types";
 
-export default function ColorPicker(
-  cb: (color: string) => void
-): PickerReturnType {
+export function ColorPicker(cb: (color: string) => void): PickerReturnType {
   const state: StateType = {
     color: "rgb(255, 0, 0)",
     historyArr: [],

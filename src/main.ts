@@ -1,5 +1,5 @@
 import "./index.css";
-import ColorPicker from "./lib/colorpicker";
+import { ColorPicker } from "./lib/colorpicker";
 import { _id } from "./lib/utils";
 
 function setColor(color: string) {

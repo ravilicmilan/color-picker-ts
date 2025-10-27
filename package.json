@@ -1,23 +1,26 @@
 {
   "name": "color-picker-ts",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "declaration": true,
+  "emitDeclarationOnly": true,
   "type": "module",
-  "main": "./dist/index.js",
-  "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
+  "main": "./dist/colorpicker.js",
+  "module": "./dist/colorpicker.js",
+  "types": "./dist/colorpicker.d.ts",
   "files": [
     "dist"
   ],
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "build": "vite build && tsc",
     "preview": "vite preview"
   },
   "devDependencies": {
     "csstype": "^3.1.3",
     "typescript": "~5.9.3",
     "vite": "^7.1.7",
+    "vite-plugin-css-injected-by-js": "^3.5.2",
     "vite-plugin-dts": "^4.5.4"
   }
 }
